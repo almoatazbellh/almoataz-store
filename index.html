@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>المعتز بالله للمنزلية والتحف</title>
+<meta name="claude:search" content="متجر إلكتروني عربي من صفحة واحدة يبيع مواد منزلية وتحفًا ومقتنيات قديمة. يتصفح الزائر المنتجات حسب القسم أو بالبحث، ويضيفها إلى سلة ويحصل على نص طلب جاهز للنسخ. التصميم هادئ بلونين أخضر مزرق ونحاسي مع زخرفة نجمة هندسية، ويدعم الوضعين الفاتح والداكن. يشبه صفحة كتالوج متجر أو سوق تحف.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Layout: sticky header, short hero with geometric star pattern, filter bar, product grid, slide-over cart. */
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --fg:#1A2828; --muted:#566968; --line:#D5DEDC;
+  --accent:#0E5A5A; --accent-fg:#FFFFFF; --brass:#8F620F; --tile:#E3ECEA;
+  --display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101818; --surface:#182222; --fg:#E7EFED; --muted:#9BB0AD; --line:#2B3A3A;
+    --accent:#58BDB6; --accent-fg:#0B1414; --brass:#E0AE55; --tile:#203030; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101818; --surface:#182222; --fg:#E7EFED; --muted:#9BB0AD; --line:#2B3A3A;
+  --accent:#58BDB6; --accent-fg:#0B1414; --brass:#E0AE55; --tile:#203030; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;direction:rtl;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1100px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px;color:var(--brass)}
+.cart-btn{display:flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-fg);border:0;border-radius:999px;padding:8px 16px;font-weight:600}
+.cart-btn .count{background:var(--accent-fg);color:var(--accent);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.pattern{position:absolute;inset:0;width:100%;height:100%;color:var(--accent);opacity:.14}
+.hero .wrap{position:relative;padding-block:44px 40px}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6vw,3.4rem);line-height:1.2;margin:0 0 14px;max-width:16ch;text-wrap:balance}
+.hero p{margin:0 0 20px;color:var(--muted);max-width:48ch;font-size:1.05rem}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.92rem;color:var(--muted);padding:0;margin:0;list-style:none}
+.hero .facts li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--brass);transform:rotate(45deg);margin-inline-end:8px}
+
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:22px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.search{flex:1 1 200px;min-width:0}
+.search input{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
+.note{font-size:.85rem;color:var(--muted);padding-block:4px 14px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;padding-block:8px 48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.tile{background:var(--tile);aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;color:var(--accent)}
+.tile svg{width:38%;height:auto;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card.unique .tile{color:var(--brass)}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--muted);letter-spacing:.02em}
+.badge{color:var(--brass);font-weight:600}
+.card h3{font-family:var(--display);font-size:1.15rem;line-height:1.35;margin:0}
+.card p{margin:0;font-size:.92rem;color:var(--muted);flex:1}
+.card .era{font-size:.85rem;color:var(--fg)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
+.price{font-weight:600;font-variant-numeric:tabular-nums}
+.add{background:transparent;border:1.5px solid var(--accent);color:var(--accent);border-radius:8px;padding:6px 12px;font-weight:600}
+.add:hover{background:var(--accent);color:var(--accent-fg)}
+.empty{grid-column:1/-1;color:var(--muted);padding:40px 0;text-align:center}
+
+.visit{background:var(--surface);border-top:1px solid var(--line)}
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;padding-block:32px max(32px,env(safe-area-inset-bottom,0px))}
+.visit h2{font-family:var(--display);font-size:1.2rem;margin:0 0 6px}
+.visit p{margin:0;color:var(--muted)}
+.visit .num{direction:ltr;unicode-bidi:isolate;display:inline-block;color:var(--fg);user-select:all}
+
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(10,18,18,.55);display:flex;justify-content:flex-start}
+.panel{background:var(--bg);width:min(440px,100%);height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:14px;
+  padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.panel header{display:flex;justify-content:space-between;align-items:center}
+.panel h2{font-family:var(--display);margin:0;font-size:1.4rem}
+.close{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 12px}
+.lines{display:flex;flex-direction:column;gap:10px}
+.line{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.line .nm{font-weight:600;min-width:0}
+.line .sub{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.total{display:flex;justify-content:space-between;font-weight:600;font-size:1.1rem;border-top:1px solid var(--line);padding-top:12px;font-variant-numeric:tabular-nums}
+.order textarea{width:100%;min-height:160px;font:inherit;font-size:.9rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.order label{font-size:.9rem;color:var(--muted)}
+.primary{background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:10px 16px;font-weight:600;width:100%}
+.hint{font-size:.85rem;color:var(--muted);margin:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 18px;border-radius:999px;z-index:60;font-size:.9rem;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+
+<div lang="ar" dir="rtl">
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="18" height="18"/><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)"/></svg>
+      <span>المعتز بالله<small style="display:block;font-family:var(--body);font-weight:400;font-size:.75rem;color:var(--muted);line-height:1.2">للمنزلية والتحف</small></span>
+    </div>
+    <button class="cart-btn" id="openCart" type="button" aria-label="فتح السلة">السلة <span class="count" id="count">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="pattern" aria-hidden="true"><defs><pattern id="star" width="48" height="48" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1"><rect x="10" y="10" width="28" height="28"/><rect x="10" y="10" width="28" height="28" transform="rotate(45 24 24)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#star)"/></svg>
+  <div class="wrap">
+    <h1>أدوات لبيتك اليومي، وقطع قديمة لا تتكرر</h1>
+    <p>نختار لك مواد منزلية عملية بأسعار واضحة، وتحفًا ومقتنيات يدوية قديمة، كل قطعة منها موجودة بنسخة واحدة فقط.</p>
+    <ul class="facts">
+      <li>مواد منزلية للاستخدام اليومي</li>
+      <li>تحف نحاسية وخشبية وفخارية</li>
+      <li>فرعان في مدينة الخمس</li>
+    </ul>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="tools">
+    <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
+    <div class="search"><input id="q" type="search" placeholder="ابحث عن منتج، مثل: إبريق" aria-label="بحث"></div>
+  </div>
+  <div class="note">المنتجات والأسعار في هذه الصفحة أمثلة. استبدلها بمنتجات متجرك الحقيقية.</div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="visit">
+  <div class="wrap">
+    <div><h2>فرع المنزلية</h2><p>مدينة الخمس، شارع بن جحا، مقابل المرور.</p></div>
+    <div><h2>فرع التحف</h2><p>مدينة الخمس، شارع ثانوية جابر، متفرع من شارع 20.</p></div>
+    <div><h2>للطلب والاستفسار</h2><p>هاتف: <span class="num">0911121003</span></p></div>
+  </div>
+</section>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <header><h2 id="cartTitle">سلتك</h2><button class="close" id="closeCart" type="button">إغلاق</button></header>
+    <div class="lines" id="lines"></div>
+    <div class="total" id="totalRow" hidden><span>الإجمالي</span><span id="total"></span></div>
+    <div class="order" id="orderBox" hidden>
+      <label for="orderText">نص الطلب</label>
+      <textarea id="orderText" readonly></textarea>
+      <p class="hint">انسخ النص وأرسله لنا بالهاتف أو الرسائل لتأكيد الطلب.</p>
+      <button class="primary" id="copy" type="button">نسخ نص الطلب</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+</div>
+
+<script>
+const ICONS={
+  cup:'<path d="M18 20h24v18a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z"/><path d="M42 24h4a5 5 0 0 1 0 12h-4"/>',
+  pot:'<rect x="14" y="26" width="36" height="22" rx="4"/><path d="M10 30h4M50 30h4M20 26v-4h24v4M28 22v-4h8v4"/>',
+  knife:'<path d="M24 8c8 4 10 20 4 32H20z"/><rect x="20" y="40" width="8" height="16" rx="2"/>',
+  box:'<rect x="12" y="24" width="40" height="26" rx="4"/><path d="M12 32h40M26 24v-6h12v6"/>',
+  cloth:'<path d="M8 22h48l-6 22H14z"/><path d="M14 44l-4 8M50 44l4 8M20 30h24"/>',
+  lamp:'<path d="M22 12h20l8 20H14z"/><path d="M32 32v18M22 52h20"/>',
+  teapot:'<path d="M18 28h28v14a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10z"/><path d="M46 32h6c2 0 2 8-2 8h-4M18 34l-8-6M26 28v-4h12v4M32 24v-4"/>',
+  clock:'<rect x="14" y="8" width="36" height="48" rx="6"/><circle cx="32" cy="30" r="12"/><path d="M32 30v-7M32 30l5 3"/>',
+  vase:'<path d="M26 8h12M28 8v8c0 6-12 8-12 22 0 10 6 16 16 16s16-6 16-16c0-14-12-16-12-22V8"/>',
+  tray:'<ellipse cx="32" cy="34" rx="26" ry="10"/><ellipse cx="32" cy="34" rx="16" ry="5"/>',
+  lantern:'<path d="M26 10h12M32 10V6M22 18h20l4 8v18l-4 8H22l-4-8V26z"/><path d="M26 18v34M38 18v34"/>',
+  chest:'<rect x="10" y="26" width="44" height="26" rx="3"/><path d="M10 34h44M10 26c0-8 44-8 44 0M28 34v8h8v-8"/>'
+};
+const CATS=[{id:'all',n:'الكل'},{id:'home',n:'مواد منزلية'},{id:'decor',n:'ديكور وإضاءة'},{id:'antique',n:'تحف ومقتنيات'}];
+const CATNAME={home:'مواد منزلية',decor:'ديكور وإضاءة',antique:'تحفة'};
+const P=[
+ {id:1,n:'طقم أكواب زجاج',d:'ست قطع من الزجاج المقسّى، تتحمل الماء الساخن.',p:45,c:'home',k:'cup'},
+ {id:2,n:'قدر ضغط ألمنيوم',d:'سعة ست لترات، بغطاء محكم وصمام أمان.',p:120,c:'home',k:'pot'},
+ {id:3,n:'مجموعة سكاكين مطبخ',d:'ثلاث سكاكين بمقابض خشبية مع حامل.',p:85,c:'home',k:'knife'},
+ {id:4,n:'علب حفظ الطعام',d:'اثنتا عشرة علبة بأغطية، تصلح للثلاجة والمجمّد.',p:38,c:'home',k:'box'},
+ {id:5,n:'مفرش طاولة قطني',d:'قطن مطرّز بحواف مخيّطة، مقاس 150×220 سم.',p:55,c:'home',k:'cloth'},
+ {id:6,n:'مصباح طاولة نحاسي',d:'قاعدة نحاسية وغطاء قماشي، للصالون وغرفة النوم.',p:140,c:'decor',k:'lamp'},
+ {id:7,n:'إبريق شاي نحاسي',d:'إبريق مطروق باليد، عليه أثر الاستعمال والزمن.',p:260,c:'antique',k:'teapot',u:1,era:'ثلاثينيات القرن العشرين'},
+ {id:8,n:'ساعة جدارية خشبية',d:'إطار من خشب الجوز، ما زالت تعمل بالتعبئة اليدوية.',p:340,c:'antique',k:'clock',u:1,era:'خمسينيات القرن العشرين'},
+ {id:9,n:'مزهرية فخارية مزخرفة',d:'فخار مرسوم باليد بزخارف هندسية.',p:180,c:'antique',k:'vase',u:1,era:'منتصف القرن العشرين'},
+ {id:10,n:'صينية نحاسية منقوشة',d:'قطر 50 سم، نقوش نباتية بارزة على الحواف.',p:220,c:'antique',k:'tray',u:1,era:'أربعينيات القرن العشرين'},
+ {id:11,n:'فانوس نحاسي',d:'فانوس بزجاج ملوّن، يعلّق أو يوضع على الطاولة.',p:150,c:'decor',k:'lantern'},
+ {id:12,n:'صندوق خشبي مطعّم',d:'تطعيم بالصدف على الغطاء، بقفل نحاسي صغير.',p:410,c:'antique',k:'chest',u:1,era:'أواخر القرن التاسع عشر'}
+];
+const state={cat:'all',q:'',cart:{}};
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('en')+' د.ل';
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function icon(k){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+ICONS[k]+'</svg>';}
+
+function renderChips(){
+  $('#chips').innerHTML=CATS.map(c=>'<button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'+c.n+'</button>').join('');
+}
+function renderGrid(){
+  const q=state.q.trim();
+  const list=P.filter(p=>(state.cat==='all'||p.c===state.cat)&&(!q||(p.n+' '+p.d).includes(q)));
+  $('#grid').innerHTML=list.length?list.map(p=>
+    '<article class="card'+(p.u?' unique':'')+'"><div class="tile">'+icon(p.k)+'</div><div class="body">'+
+    '<div class="meta"><span>'+CATNAME[p.c]+'</span>'+(p.u?'<span class="badge">قطعة واحدة فقط</span>':'')+'</div>'+
+    '<h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p>'+(p.u?'<div class="era">العمر التقريبي: '+esc(p.era)+'</div>':'')+
+    '<div class="buy"><span class="price">'+fmt(p.p)+'</span><button type="button" class="add" data-add="'+p.id+'">أضف للسلة</button></div></div></article>'
+  ).join(''):'<div class="empty">لا توجد منتجات مطابقة لبحثك.</div>';
+}
+function cartCount(){return Object.values(state.cart).reduce((a,b)=>a+b,0);}
+function cartTotal(){return Object.entries(state.cart).reduce((s,[id,q])=>s+P.find(p=>p.id==id).p*q,0);}
+function orderText(){
+  const rows=Object.entries(state.cart).map(([id,q])=>{const p=P.find(x=>x.id==id);return '- '+p.n+' × '+q+' = '+fmt(p.p*q);});
+  return 'طلب جديد من المعتز بالله للمنزلية والتحف\n'+rows.join('\n')+'\nالإجمالي: '+fmt(cartTotal())+'\nالاسم:\nالمدينة والعنوان:\nرقم الهاتف:';
+}
+function renderCart(){
+  $('#count').textContent=cartCount();
+  const ids=Object.keys(state.cart);
+  $('#lines').innerHTML=ids.length?ids.map(id=>{
+    const p=P.find(x=>x.id==id),q=state.cart[id];
+    return '<div class="line"><div class="nm">'+esc(p.n)+'</div>'+
+      '<div class="qty">'+(p.u?'<span>1</span>':'<button type="button" data-dec="'+id+'" aria-label="إنقاص">−</button><span>'+q+'</span><button type="button" data-inc="'+id+'" aria-label="زيادة">+</button>')+'</div>'+
+      '<div class="sub">'+fmt(p.p)+' للقطعة</div><button type="button" class="close" data-del="'+id+'">حذف</button></div>';
+  }).join(''):'<p class="hint">السلة فارغة. اختر منتجًا من القائمة وأضفه هنا.</p>';
+  $('#totalRow').hidden=!ids.length;
+  $('#orderBox').hidden=!ids.length;
+  if(ids.length){$('#total').textContent=fmt(cartTotal());$('#orderText').value=orderText();}
+}
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true;},2200);}
+function add(id){
+  const p=P.find(x=>x.id==id);
+  if(p.u&&state.cart[id]){toast('هذه قطعة فريدة وهي في سلتك بالفعل');return;}
+  state.cart[id]=(state.cart[id]||0)+1;renderCart();toast('أُضيف إلى السلة: '+p.n);
+}
+function openCart(){$('#sheet').hidden=false;$('#closeCart').focus();}
+function closeCart(){$('#sheet').hidden=true;$('#openCart').focus();}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,#sheet');if(!t)return;
+  if(t.dataset.cat){state.cat=t.dataset.cat;renderChips();renderGrid();}
+  else if(t.dataset.add){add(t.dataset.add);}
+  else if(t.dataset.inc){state.cart[t.dataset.inc]++;renderCart();}
+  else if(t.dataset.dec){if(--state.cart[t.dataset.dec]<=0)delete state.cart[t.dataset.dec];renderCart();}
+  else if(t.dataset.del){delete state.cart[t.dataset.del];renderCart();}
+  else if(t.id==='openCart'){openCart();}
+  else if(t.id==='closeCart'||t.id==='sheet'&&e.target===t){closeCart();}
+  else if(t.id==='copy'){
+    const ta=$('#orderText');
+    const fallback=()=>{ta.focus();ta.select();toast('حدّد النص ثم انسخه');};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(()=>toast('تم نسخ نص الطلب'),fallback);}else{fallback();}
+  }
+});
+$('#q').addEventListener('input',e=>{state.q=e.target.value;renderGrid();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeCart();});
+renderChips();renderGrid();renderCart();
+</script>
+
+</body>
+</html>
